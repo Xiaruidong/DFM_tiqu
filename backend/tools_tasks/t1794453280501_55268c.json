@@ -1,0 +1,153 @@
+{
+ "status": "done",
+ "tool": "extract_drawing",
+ "mode": "callout",
+ "created_at": 1794453280.5019648,
+ "source": "tools_1794453280_6726aa.pdf",
+ "finished_at": 1794453814.2329834,
+ "result": {
+  "dimensions": [
+   {
+    "序号": 1,
+    "value": 11.0,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": 0.02,
+    "lower_tolerance": -0.02,
+    "is_critical": true,
+    "raw": "◇11±0.02",
+    "low_confidence": false
+   },
+   {
+    "序号": 2,
+    "value": 10.0,
+    "unit": "",
+    "type": "vd",
+    "upper_tolerance": null,
+    "lower_tolerance": null,
+    "is_critical": true,
+    "raw": "◇VD I 10",
+    "low_confidence": false
+   },
+   {
+    "序号": 3,
+    "value": null,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": null,
+    "lower_tolerance": null,
+    "is_critical": false,
+    "raw": "CTQ尺寸：① ③ ⑬ ④ ⑤ ⑩",
+    "low_confidence": false
+   },
+   {
+    "序号": 4,
+    "value": 1.33,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": null,
+    "lower_tolerance": null,
+    "is_critical": false,
+    "raw": "1.33",
+    "low_confidence": false
+   },
+   {
+    "序号": 7,
+    "value": 0.827,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": 0.0,
+    "lower_tolerance": -0.0,
+    "is_critical": true,
+    "raw": "◇0.827±0",
+    "low_confidence": false
+   },
+   {
+    "序号": 8,
+    "value": 0.5,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": null,
+    "lower_tolerance": null,
+    "is_critical": false,
+    "raw": "(0.5)",
+    "low_confidence": false
+   },
+   {
+    "序号": 9,
+    "value": 0.5,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": null,
+    "lower_tolerance": null,
+    "is_critical": false,
+    "raw": "(0.5) (1.5)",
+    "low_confidence": false
+   },
+   {
+    "序号": 13,
+    "value": 100.0,
+    "unit": "mm",
+    "type": "linear",
+    "upper_tolerance": null,
+    "lower_tolerance": null,
+    "is_critical": false,
+    "raw": "Breaking strength ≥100",
+    "low_confidence": false
+   }
+  ],
+  "low_confidence_rows": [],
+  "crops": [
+   {
+    "序号": 1,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_00.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_00.png"
+   },
+   {
+    "序号": 2,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_01.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_01.png"
+   },
+   {
+    "序号": 3,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_13.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_13.png"
+   },
+   {
+    "序号": 4,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_16.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_16.png"
+   },
+   {
+    "序号": 7,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_10.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_10.png"
+   },
+   {
+    "序号": 8,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_11.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_11.png"
+   },
+   {
+    "序号": 9,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_18.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_18.png"
+   },
+   {
+    "序号": 13,
+    "symbol_crop": "/uploads/callouts/20261112_111440_bee24d/sym_14.png",
+    "dim_crop": "/uploads/callouts/20261112_111440_bee24d/dim_14.png"
+   }
+  ],
+  "annotated_images": [
+   "/uploads/callouts/20261112_111440_bee24d/annotated_p0.png"
+  ],
+  "stats": {
+   "symbols": 27,
+   "batches": 54,
+   "failed_batches": 0
+  },
+  "cached": false,
+  "elapsed_seconds": 533.6
+ }
+}

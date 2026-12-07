@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 环境变量（含API密钥，勿提交）
+.env
+backend/.env
+
+# 运行产物 / 用户上传数据
+backend/uploads/
+backend/history/
+uploads/
+*.log
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+
+# 测试与调试产物
+test_results/
+debug_*.png
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速尺寸提取测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .upload-area.dragover {
+            border-color: #4CAF50;
+            background-color: #f9f9f9;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .progress {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        .progress.processing {
+            background-color: #e3f2fd;
+            display: block;
+        }
+        .progress.success {
+            background-color: #e8f5e8;
+            display: block;
+        }
+        .progress.error {
+            background-color: #ffebee;
+            display: block;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 快速尺寸提取测试</h1>
+        <p>使用快速提取API，避免超时问题。只需20-30秒即可完成复杂图纸的尺寸提取。</p>
+
+        <div class="upload-area" id="uploadArea">
+            <p>拖拽PDF文件到这里，或者点击选择文件</p>
+            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            <button onclick="document.getElementById('fileInput').click()">选择PDF文件</button>
+        </div>
+
+        <div class="progress" id="progress">
+            <div id="progressStatus"></div>
+        </div>
+
+        <div class="result" id="result">
+            <h3>提取结果</h3>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="timeStat">-</div>
+                    <div class="stat-label">处理时间</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="dimStat">-</div>
+                    <div class="stat-label">尺寸数量</div>
+                </div>
+            </div>
+            <h4>尺寸数据</h4>
+            <table id="dimTable">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>尺寸值</th>
+                        <th>单位</th>
+                        <th>上公差</th>
+                        <th>下公差</th>
+                    </tr>
+                </thead>
+                <tbody id="dimBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const progress = document.getElementById('progress');
+        const result = document.getElementById('result');
+
+        // 拖拽上传
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        async function handleFile(file) {
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showError('请选择PDF文件');
+                return;
+            }
+
+            showProgress('正在上传文件...');
+            const startTime = Date.now();
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                showProgress('正在提取尺寸数据（预计20-30秒）...');
+
+                const response = await fetch('http://localhost:8000/api/extract-fast', {
+                    method: 'POST',
+                    body: formData,
+                    signal: AbortSignal.timeout(90000) // 90秒超时
+                });
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                showSuccess(`提取成功！耗时 ${elapsed} 秒`);
+
+                displayResult(data, elapsed);
+
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    showError('请求超时（90秒），请尝试更小的文件或检查网络连接');
+                } else {
+                    showError(`提取失败: ${error.message}`);
+                }
+            }
+        }
+
+        function displayResult(data, elapsed) {
+            const extractedData = data.extracted_data || {};
+            const dimensions = extractedData.dimensions || {};
+            const rows = dimensions.rows || [];
+
+            document.getElementById('timeStat').textContent = `${elapsed}s`;
+            document.getElementById('dimStat').textContent = rows.length;
+
+            const tbody = document.getElementById('dimBody');
+            tbody.innerHTML = '';
+
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5">未找到尺寸数据</td></tr>';
+            } else {
+                rows.forEach(row => {
+                    const dim = row['尺寸标准'] || {};
+                    const value = dim.value || 'N/A';
+                    const unit = dim.unit || '';
+                    const upper = row['上公差'] || '';
+                    const lower = row['下公差'] || '';
+                    const seqNum = row['序号'] || '';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${seqNum}</td>
+                        <td>${value}</td>
+                        <td>${unit}</td>
+                        <td>${upper}</td>
+                        <td>${lower}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            result.classList.add('show');
+        }
+
+        function showProgress(message) {
+            progress.className = 'progress processing';
+            document.getElementById('progressStatus').textContent = message;
+            result.classList.remove('show');
+        }
+
+        function showSuccess(message) {
+            progress.className = 'progress success';
+            document.getElementById('progressStatus').textContent = message;
+        }
+
+        function showError(message) {
+            progress.className = 'progress error';
+            document.getElementById('progressStatus').textContent = message;
+        }
+    </script>
+</body>
+</html>
