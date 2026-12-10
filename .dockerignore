@@ -1,0 +1,14 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+**/.venv
+**/venv
+frontend/node_modules
+frontend/dist
+backend/uploads
+backend/history
+backend/tools_tasks
+backend/.env
+deploy/.env
+*.log
