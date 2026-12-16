@@ -613,7 +613,7 @@ async def extract_dimensions_fast(file: UploadFile = File(...)):
         from services.llm_client import DeepSeekClient
         import os
         api_key = os.getenv("DEEPSEEK_API_KEY", "")
-        client = DeepSeekClient(api_key=api_key or "demo-key", base_url="https://api.deepseek.com")
+        client = DeepSeekClient(api_key=api_key or "demo-key", base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"))
 
         response = client._call_deepseek_vision(
             base64_image,

@@ -22,7 +22,7 @@ class ExtractionService:
 
         self.client = DeepSeekClient(
             api_key=self.api_key or "demo-key",
-            base_url="https://api.deepseek.com"
+            base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
         )
 
         # 加载数据schema

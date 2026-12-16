@@ -35,7 +35,7 @@ api_key = os.getenv("DEEPSEEK_API_KEY", "")
 if not api_key:
     print("警告：未设置DEEPSEEK_API_KEY环境变量")
 
-client = DeepSeekClient(api_key=api_key or "demo-key", base_url="https://api.deepseek.com")
+client = DeepSeekClient(api_key=api_key or "demo-key", base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"))
 
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
