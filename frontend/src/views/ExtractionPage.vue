@@ -7,7 +7,7 @@
         工程图纸信息提取系统
       </h1>
       <p class="page-subtitle">
-        基于 DeepSeek AI 的智能图纸识别与结构化数据提取
+        智能图纸识别与结构化数据提取
       </p>
     </div>
 
@@ -130,7 +130,7 @@
                 <el-option label="纯OCR快速提取" value="ocr_only" />
               </el-select>
               <div class="mode-description">
-                <small v-if="extractionMode === 'llm_only'">DeepSeek AI深度理解，高质量提取</small>
+                <small v-if="extractionMode === 'llm_only'">AI深度理解，高质量提取</small>
                 <small v-else-if="extractionMode === 'ocr_priority'">OCR快速提取，AI辅助补充，节省成本</small>
                 <small v-else-if="extractionMode === 'llm_priority'">AI主要提取，OCR补充表格细节</small>
                 <small v-else-if="extractionMode === 'ocr_only'">纯OCR提取，最快速度，最低成本</small>
@@ -162,7 +162,7 @@
               <el-tag :type="apiStatus.type">{{ apiStatus.httpStatus }}</el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="模型版本">
-              DeepSeek V4 Flash Vision
+              多模态大模型
             </el-descriptions-item>
             <el-descriptions-item label="支持格式">
               PNG, JPG, PDF
@@ -246,7 +246,7 @@
               </template>
               <template #default>
                 <div style="margin-top: 8px; font-size: 12px; color: #606266">
-                  <p>正在使用 {{ extractionMode === 'llm_only' ? 'DeepSeek AI' : extractionMode }} 模式分析图纸</p>
+                  <p>正在使用 {{ extractionMode === 'llm_only' ? 'AI' : extractionMode }} 模式分析图纸</p>
                   <p>文件：{{ selectedFile?.name }} ({{ formatFileSize(selectedFile?.size || 0) }})</p>
                 </div>
               </template>
