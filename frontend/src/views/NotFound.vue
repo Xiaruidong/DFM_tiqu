@@ -18,7 +18,7 @@ const goHome = () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .not-found-page {
   display: flex;
   align-items: center;

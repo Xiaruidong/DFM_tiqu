@@ -1,0 +1,30 @@
+# 工程图纸信息提取系统（DFM_TiQu）测试环境编排
+# 本地：cp .env.example .env 后 docker compose up -d
+# Portainer 栈：把 .env 里的键值填进栈的 Environment variables（不要用 env_file，Portainer 2.33 不会写 .env）
+services:
+  dfm-tiqu:
+    image: dfm-tiqu:${TAG:-latest}
+    container_name: dfm-tiqu
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-30002}:80"
+    environment:
+      BACKEND_PORT: "8000"
+      TZ: Asia/Shanghai
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      VISION_MODEL: ${VISION_MODEL:-deepseek-v4-flash-vision-exp}
+      ENABLE_REAL_AI: ${ENABLE_REAL_AI:-true}
+    volumes:
+      - dfm_uploads:/app/backend/uploads
+      - dfm_history:/app/backend/history
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/dfm/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  dfm_uploads:
+  dfm_history:
