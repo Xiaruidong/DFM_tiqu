@@ -321,6 +321,7 @@ import type { UploadFile, UploadInstance } from 'element-plus'
 import { extractionApi, getLatestCalloutConfirm } from '@/api/extraction'
 import { consumePipelineFile } from '@/store/pipeline'
 import { useRoute } from 'vue-router'
+import { exportExtractionExcel } from '@/utils/exportExcel'
 import type { ExtractedData, PageData } from '@/types/extraction'
 import PageContent from '@/components/PageContent.vue'
 
@@ -731,79 +732,19 @@ const exportJSON = () => {
   ElMessage.success('JSON导出成功！')
 }
 
-const exportTable = () => {
+const exportTable = async () => {
   if (!extractedData.value?.extracted_data) return
 
-  // 创建CSV内容
-  let csvContent = ''
-
-  // 添加元数据
-  csvContent += '=== 元数据 ===\n'
-  csvContent += '项目,值\n'
-  const metadata = extractedData.value.extracted_data.metadata || {}
-  Object.entries(metadata).forEach(([key, value]) => {
-    if (key !== 'pages' && typeof value !== 'object') {
-      csvContent += `${key},${value}\n`
-    }
-  })
-
-  // 添加尺寸信息
-  if (extractedData.value.extracted_data.dimensions?.rows) {
-    csvContent += '\n=== 尺寸信息 ===\n'
-    csvContent += '序号,尺寸值,单位,类型,上公差,下公差,重点尺寸\n'
-    extractedData.value.extracted_data.dimensions.rows.forEach((row: any) => {
-      const symbol = row.尺寸标准?.symbol || ''
-      const value = row.尺寸标准?.value || ''
-      const unit = row.尺寸标准?.unit || ''
-      const type = row.尺寸标准?.type || ''
-      const upper = row.上公差 || ''
-      const lower = row.下公差 || ''
-      const critical = row.is_critical ? '是' : '否'
-      csvContent += `${row.序号},${symbol}${value},${unit},${type},${upper},${lower},${critical}\n`
-    })
+  try {
+    await exportExtractionExcel(
+      extractedData.value.extracted_data,
+      `extraction-table-${Date.now()}.xlsx`
+    )
+    ElMessage.success('表格导出成功！')
+  } catch (e) {
+    console.error('导出失败:', e)
+    ElMessage.error('表格导出失败，请重试')
   }
-
-  // 添加材料信息
-  if (extractedData.value.extracted_data.material_coating) {
-    csvContent += '\n=== 材料信息 ===\n'
-    csvContent += '项目,类型,值\n'
-    const coating = extractedData.value.extracted_data.material_coating.镀层
-    const material = extractedData.value.extracted_data.material_coating.材料
-
-    if (coating) {
-      csvContent += `镀层类型,,${coating.type}\n`
-      if (coating.thickness) {
-        csvContent += `镀层厚度,范围,${coating.thickness.min}-${coating.thickness.max} ${coating.thickness.unit}\n`
-      }
-    }
-
-    if (material) {
-      csvContent += `材料牌号,,${material.grade}\n`
-      if (material.Br) {
-        csvContent += `剩磁Br,范围,${material.Br.min}-${material.Br.max} ${material.Br.unit}\n`
-      }
-    }
-  }
-
-  // 添加技术要求
-  if (extractedData.value.extracted_data.technical_requirements) {
-    csvContent += '\n=== 技术要求 ===\n'
-    csvContent += '序号,类别,内容\n'
-    extractedData.value.extracted_data.technical_requirements.forEach((req: any) => {
-      csvContent += `${req.序号},${req.类别},"${req.内容}"\n`
-    })
-  }
-
-  // 创建Blob并下载
-  const blob = new Blob(['﻿' + csvContent], { type: 'text/csv;charset=utf-8;' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `extraction-table-${Date.now()}.csv`
-  link.click()
-  URL.revokeObjectURL(url)
-
-  ElMessage.success('表格导出成功！')
 }
 
 const clearResults = () => {
