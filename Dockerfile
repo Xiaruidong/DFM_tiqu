@@ -58,7 +58,11 @@ COPY docs/image_extraction_schema.json /app/docs/image_extraction_schema.json
 COPY --from=frontend /build/dist /usr/share/nginx/html
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh && mkdir -p uploads history tools_tasks
+# Windows 下 core.autocrlf=true 会把脚本检出成 CRLF，shebang 变成 "#!/bin/bash\r" 导致 exec 报 no such file or directory
+# 构建时统一去掉 \r，避免宿主机换行符影响容器启动
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh /etc/nginx/conf.d/default.conf \
+    && chmod +x /usr/local/bin/entrypoint.sh \
+    && mkdir -p uploads history tools_tasks
 
 EXPOSE 80
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

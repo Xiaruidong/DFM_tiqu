@@ -12,3 +12,4 @@ backend/tools_tasks
 backend/.env
 deploy/.env
 *.log
+*.tar

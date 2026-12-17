@@ -27,3 +27,4 @@ debug_*.png
 .vscode/
 .DS_Store
 Thumbs.db
+*.tar
