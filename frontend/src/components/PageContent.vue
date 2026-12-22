@@ -330,19 +330,22 @@ const formatMetadataValue = (value: any): string => {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #303133;
-  margin: 0 0 16px 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  color: #1d304d;
+  margin: 0 0 12px 0;
   padding-bottom: 8px;
-  border-bottom: 2px solid #409eff;
+  border-bottom: 1px solid #d5dfeb;
 }
 
 .data-table {
   :deep(.el-table__header) {
     th {
-      background-color: #f5f7fa;
-      font-weight: 600;
+      background-color: #eaf0f6;
+      font-weight: 700;
+      color: #1d304d;
     }
   }
 
@@ -354,18 +357,20 @@ const formatMetadataValue = (value: any): string => {
       justify-content: center;
 
       .dimension-symbol {
-        font-size: 14px;
-        color: #409eff;
+        font-size: 13px;
+        color: #104ca6;
       }
 
       .dimension-value {
+        font-family: Inter, "Segoe UI", "Noto Sans SC", sans-serif;
         font-weight: 600;
-        color: #303133;
+        color: #1d304d;
       }
 
       .dimension-unit {
-        font-size: 12px;
-        color: #909399;
+        font-size: 13px;
+        line-height: 20px;
+        color: #60718a;
       }
 
       .critical-tag {
@@ -384,24 +389,25 @@ const formatMetadataValue = (value: any): string => {
 
       .condition-tag,
       .standard-tag {
-        font-size: 11px;
+        font-size: 12px;
+        line-height: 18px;
       }
     }
   }
 }
 
 .tolerance-positive {
-  color: #67c23a;
+  color: #18745d;
   font-weight: 500;
 }
 
 .tolerance-negative {
-  color: #f56c6c;
+  color: #b83f4f;
   font-weight: 500;
 }
 
 .tolerance-zero {
-  color: #909399;
+  color: #60718a;
 }
 
 .material-descriptions,
@@ -414,46 +420,49 @@ const formatMetadataValue = (value: any): string => {
 .metadata-section {
   :deep(.el-collapse-item__header) {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 700;
+    line-height: 22px;
+    color: #1d304d;
   }
 }
 
 .text-muted {
-  color: #909399;
+  color: #60718a;
 }
 
 .raw-markdown-table {
   overflow-x: auto;
   border-radius: 8px;
-  border: 1px solid #ebeef5;
+  border: 1px solid #d5dfeb;
 
   .md-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
+    line-height: 22px;
 
     th {
-      background-color: #f5f7fa;
-      font-weight: 600;
-      color: #303133;
-      padding: 12px 16px;
+      background-color: #eaf0f6;
+      font-weight: 700;
+      color: #1d304d;
+      padding: 8px;
       text-align: left;
-      border-bottom: 2px solid #ebeef5;
+      border-bottom: 1px solid #eaf0f6;
       white-space: nowrap;
     }
 
     td {
-      padding: 10px 16px;
-      color: #606266;
-      border-bottom: 1px solid #ebeef5;
+      padding: 8px;
+      color: #3b506e;
+      border-bottom: 1px solid #eaf0f6;
     }
 
     tbody tr:nth-child(even) {
-      background-color: #fafafa;
+      background-color: #f5f7fa;
     }
 
     tbody tr:hover {
-      background-color: #ecf5ff;
+      background-color: #eaf0f6;
     }
   }
 }

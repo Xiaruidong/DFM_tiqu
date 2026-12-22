@@ -23,7 +23,7 @@ const goHome = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 60vh;
+  background: transparent;
 }
 </style>

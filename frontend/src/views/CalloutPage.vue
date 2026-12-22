@@ -3,7 +3,7 @@
     <el-card shadow="never">
       <template #header>
         <div class="card-header">
-          <span>符号级高精度尺寸提取（两阶段 + 人工校验）</span>
+          <span>1. 符号级高精度尺寸提取（两阶段 + 人工校验）</span>
           <el-tag size="small" type="info">检测圈号 → 人工校验 → 尺寸精读</el-tag>
         </div>
       </template>
@@ -200,9 +200,9 @@
         <div v-if="rrRect" class="drag-rect"
           :style="{ left: rrRect.l + 'px', top: rrRect.t + 'px', width: rrRect.w + 'px', height: rrRect.h + 'px' }"></div>
       </div>
-      <div v-if="rrBox" class="reread-tip" style="color:#67c23a">
+      <div v-if="rrBox" class="reread-tip" style="color:#18745d">
         已框选：{{ Math.round(rrBox.w) }}×{{ Math.round(rrBox.h) }} pt @ ({{ Math.round(rrBox.x) }}, {{ Math.round(rrBox.y) }})
-        <span style="color:#909399">（可重新拖框覆盖）</span>
+        <span style="color:#60718a">（可重新拖框覆盖）</span>
       </div>
       <template #footer>
         <el-button @click="rereadVisible = false">取消</el-button>
@@ -516,32 +516,32 @@ function exportJson() {
 </script>
 
 <style scoped>
-.callout-page { display: flex; flex-direction: column; gap: 16px; }
-.card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.callout-page { display: flex; flex-direction: column; gap: 16px; min-height: auto; background: transparent; padding: 0; }
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: 700; line-height: 26px; color: #1d304d; }
 .gap { margin-left: 8px; }
 .status-bar { margin-top: 12px; }
 .annotated { margin-bottom: 16px; }
-.annotated-label { font-size: 13px; color: #666; margin: 8px 0 6px; }
+.annotated-label { font-size: 13px; line-height: 20px; color: #4f6682; margin: 8px 0 6px; }
 .ann-wrap { display: inline-block; margin-right: 12px; }
 .ann-box { position: relative; display: inline-block; }
 .ann-box.drawing { cursor: crosshair; }
 .reread-img { max-height: 62vh; }
-.reread-tip { font-size: 13px; color: #606266; margin-bottom: 10px; line-height: 1.6; }
-.drag-rect { position: absolute; border: 2px dashed #e6a23c; background: rgba(230, 162, 60, 0.15); pointer-events: none; }
-.ann-hint { font-size: 12px; color: #e6a23c; text-align: center; margin-top: 4px; }
-.annotated-img { max-height: 420px; border: 1px solid #eee; border-radius: 4px; cursor: pointer; }
+.reread-tip { font-size: 13px; color: #4f6682; margin-bottom: 10px; line-height: 20px; }
+.drag-rect { position: absolute; border: 2px dashed #e89214; background: rgba(232, 146, 20, 0.15); pointer-events: none; }
+.ann-hint { font-size: 12px; line-height: 18px; color: #96530a; text-align: center; margin-top: 4px; }
+.annotated-img { max-height: 420px; border: 1px solid #d5dfeb; border-radius: 4px; cursor: pointer; }
 .crop-wall { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-.crop-item { width: 110px; text-align: center; border: 1px solid #ebeef5; border-radius: 4px; padding: 4px; }
+.crop-item { width: 110px; text-align: center; border: 1px solid #d5dfeb; border-radius: 4px; padding: 4px; }
 .crop-item.pending { opacity: 0.75; }
 .crop-item.removed { opacity: 0.35; text-decoration: line-through; }
 .crop-item .el-image { height: 72px; width: 100%; }
-.crop-point { height: 72px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #909399; }
+.crop-point { height: 72px; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 18px; color: #60718a; }
 .crop-tag { margin-top: 2px; }
-.crop-sub { font-size: 11px; color: #e6a23c; min-height: 14px; }
-.raw { font-family: monospace; }
-.hint { margin-top: 8px; font-size: 12px; color: #999; }
+.crop-sub { font-size: 12px; line-height: 18px; color: #96530a; min-height: 14px; }
+.raw { font-family: Inter, "Segoe UI", monospace; }
+.hint { margin-top: 8px; font-size: 13px; line-height: 20px; color: #60718a; }
 .next-step { margin-top: 14px; }
 .next-btn { margin-left: 16px; }
-:deep(.row-low) { background: #fdf6ec !important; }
-:deep(.row-ok) { background: #f0f9eb !important; }
+:deep(.row-low) { background: #fff6e8 !important; }
+:deep(.row-ok) { background: #e8f6f1 !important; }
 </style>

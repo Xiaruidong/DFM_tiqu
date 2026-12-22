@@ -1,30 +1,20 @@
 <template>
   <div class="extraction-page">
-    <!-- 页面头部 -->
-    <div class="page-header">
-      <h1 class="page-title">
-        <el-icon class="title-icon"><Document /></el-icon>
-        工程图纸信息提取系统
-      </h1>
-      <p class="page-subtitle">
-        智能图纸识别与结构化数据提取
-      </p>
-    </div>
+    <p class="page-subtitle mod-desc">智能图纸识别与结构化数据提取</p>
 
     <!-- 主内容区域 -->
     <el-row :gutter="20" class="main-content">
       <!-- 左侧上传区域 -->
       <el-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8">
-        <el-card class="upload-card" shadow="hover">
+        <el-card class="upload-card" shadow="never">
           <template #header>
             <div class="card-header">
-              <el-icon><Upload /></el-icon>
-              <span>文件上传</span>
+              <span>1. 文件上传</span>
             </div>
           </template>
 
           <!-- 文件类型选择 -->
-          <el-radio-group v-model="fileType" class="file-type-selector" size="small">
+          <el-radio-group v-model="fileType" class="file-type-selector mod-tabs">
             <el-radio-button value="image">图片格式</el-radio-button>
             <el-radio-button value="pdf">PDF格式</el-radio-button>
           </el-radio-group>
@@ -92,7 +82,6 @@
           <div class="extract-button-group">
             <el-button
               type="primary"
-              size="large"
               :loading="extracting"
               :disabled="!selectedFile || isStopping"
               @click="handleExtract"
@@ -107,7 +96,6 @@
             <el-button
               v-if="extracting && !isStopping"
               type="danger"
-              size="large"
               @click="handleStopExtraction"
               class="stop-button"
             >
@@ -119,9 +107,10 @@
           </div>
 
           <!-- 高级选项 -->
-          <el-divider>高级选项</el-divider>
-
-          <el-form label-position="top" size="small">
+          <div class="group-card">
+            <div class="group-head">高级选项</div>
+            <div class="group-body">
+          <el-form label-position="top">
             <el-form-item label="提取模式">
               <el-select v-model="extractionMode" placeholder="选择提取模式" style="width: 100%">
                 <el-option label="AI智能提取（推荐）" value="llm_only" />
@@ -143,13 +132,14 @@
               <el-checkbox v-model="pdfOptions.highQuality">高质量转换（较慢）</el-checkbox>
             </el-form-item>
           </el-form>
+            </div>
+          </div>
         </el-card>
 
         <!-- 系统状态 -->
-        <el-card class="status-card" shadow="hover">
+        <el-card class="status-card" shadow="never">
           <template #header>
             <div class="card-header">
-              <el-icon><Monitor /></el-icon>
               <span>系统状态</span>
             </div>
           </template>
@@ -176,8 +166,13 @@
         <el-card
           v-if="!extractedData"
           class="empty-card"
-          shadow="hover"
+          shadow="never"
         >
+          <template #header>
+            <div class="card-header">
+              <span>2. 提取结果</span>
+            </div>
+          </template>
           <el-empty description="暂无提取结果">
             <template #image>
               <el-icon class="empty-icon"><Files /></el-icon>
@@ -191,13 +186,12 @@
         <el-card
           v-else
           class="result-card"
-          shadow="hover"
+          shadow="never"
         >
           <template #header>
             <div class="card-header result-header">
               <div>
-                <el-icon><DocumentChecked /></el-icon>
-                <span>提取结果</span>
+                <span>2. 提取结果</span>
               </div>
               <div class="result-actions">
                 <el-button
@@ -245,44 +239,31 @@
                 </div>
               </template>
               <template #default>
-                <div style="margin-top: 8px; font-size: 12px; color: #606266">
+                <div style="margin-top: 8px; font-size: 13px; line-height: 20px; color: #60718a">
                   <p>正在使用 {{ extractionMode === 'llm_only' ? 'AI' : extractionMode }} 模式分析图纸</p>
                   <p>文件：{{ selectedFile?.name }} ({{ formatFileSize(selectedFile?.size || 0) }})</p>
                 </div>
               </template>
             </el-alert>
 
-            <el-row :gutter="16">
-              <el-col :span="6">
-                <div class="overview-item">
-                  <div class="overview-label">文档类型</div>
-                  <el-tag size="large">{{ extractedData.extracted_data?.metadata?.document_type || '工程图纸' }}</el-tag>
-                </div>
-              </el-col>
-              <el-col :span="6">
-                <div class="overview-item">
-                  <div class="overview-label">置信度</div>
-                  <el-tag
-                    size="large"
-                    :type="getConfidenceType(extractedData.extracted_data?.metadata?.confidence_score)"
-                  >
-                    {{ ((extractedData.extracted_data?.metadata?.confidence_score || 0) * 100).toFixed(1) }}%
-                  </el-tag>
-                </div>
-              </el-col>
-              <el-col v-if="extractedData.extracted_data?.metadata?.total_pages" :span="6">
-                <div class="overview-item">
-                  <div class="overview-label">PDF页数</div>
-                  <el-tag size="large" type="info">{{ extractedData.extracted_data?.metadata?.total_pages }}页</el-tag>
-                </div>
-              </el-col>
-              <el-col v-if="extractedData.extracted_data?.metadata?.processed_pages" :span="6">
-                <div class="overview-item">
-                  <div class="overview-label">已处理</div>
-                  <el-tag size="large" type="success">{{ extractedData.extracted_data?.metadata?.processed_pages }}页</el-tag>
-                </div>
-              </el-col>
-            </el-row>
+            <div class="stats">
+              <div class="stat-card">
+                <div class="v">{{ extractedData.extracted_data?.metadata?.document_type || '工程图纸' }}</div>
+                <div class="k">文档类型</div>
+              </div>
+              <div class="stat-card">
+                <div class="v">{{ ((extractedData.extracted_data?.metadata?.confidence_score || 0) * 100).toFixed(1) }}%</div>
+                <div class="k">置信度</div>
+              </div>
+              <div v-if="extractedData.extracted_data?.metadata?.total_pages" class="stat-card">
+                <div class="v">{{ extractedData.extracted_data?.metadata?.total_pages }}</div>
+                <div class="k">PDF页数</div>
+              </div>
+              <div v-if="extractedData.extracted_data?.metadata?.processed_pages" class="stat-card">
+                <div class="v">{{ extractedData.extracted_data?.metadata?.processed_pages }}</div>
+                <div class="k">已处理</div>
+              </div>
+            </div>
           </div>
 
           <!-- 多页PDF标签页 -->
@@ -757,52 +738,32 @@ const clearResults = () => {
 
 <style scoped>
 .extraction-page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding: 24px;
+  min-height: auto;
+  background: transparent;
+  padding: 0;
 }
 
-.page-header {
-  text-align: center;
-  margin-bottom: 32px;
-  padding: 24px 0;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-  .page-title {
-    font-size: 28px;
-    font-weight: 600;
-    color: #2c3e50;
-    margin: 0 0 8px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    .title-icon {
-      font-size: 32px;
-      color: #409eff;
-    }
-  }
-
-  .page-subtitle {
-    font-size: 16px;
-    color: #606266;
-    margin: 0;
-  }
+.page-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #60718a;
+  margin: -6px 0 12px;
 }
 
 .main-content {
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .card-header {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  color: #1d304d;
 }
 
 .upload-card {
@@ -817,39 +778,42 @@ const clearResults = () => {
     margin-bottom: 16px;
 
     :deep(.el-upload-dragger) {
-      padding: 32px 20px;
-      border: 2px dashed #409eff;
-      border-radius: 8px;
-      background: #f8fafc;
+      padding: 24px 16px;
+      border: 1px solid #d5dfeb;
+      border-radius: 6px;
+      background: #f5f7fa;
       transition: all 0.3s;
 
       &:hover {
-        border-color: #66b1ff;
-        background: #ecf5ff;
+        border-color: #104ca6;
+        background: #ecf3fc;
       }
     }
 
     .upload-content {
       .upload-icon {
-        font-size: 48px;
-        color: #409eff;
-        margin-bottom: 16px;
+        font-size: 36px;
+        color: #104ca6;
+        margin-bottom: 12px;
       }
 
       .upload-text {
-        font-size: 16px;
-        color: #606266;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        color: #3b506e;
         margin-bottom: 8px;
 
         em {
-          color: #409eff;
+          color: #104ca6;
           font-style: normal;
         }
       }
 
       .upload-tip {
-        font-size: 12px;
-        color: #909399;
+        font-size: 13px;
+        line-height: 20px;
+        color: #60718a;
       }
     }
   }
@@ -858,14 +822,15 @@ const clearResults = () => {
     margin-bottom: 16px;
 
     .file-size {
-      color: #67c23a;
-      font-size: 12px;
+      color: #18745d;
+      font-size: 13px;
+      line-height: 20px;
     }
   }
 
   .image-preview {
     margin-top: 16px;
-    border: 1px solid #ebeef5;
+    border: 1px solid #d5dfeb;
     border-radius: 8px;
     overflow: hidden;
 
@@ -874,10 +839,12 @@ const clearResults = () => {
       justify-content: space-between;
       align-items: center;
       padding: 8px 12px;
-      background: #f5f7fa;
-      border-bottom: 1px solid #ebeef5;
+      background: #eaf0f6;
+      border-bottom: 1px solid #eaf0f6;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 700;
+      line-height: 22px;
+      color: #1d304d;
     }
 
     .preview-content {
@@ -900,18 +867,18 @@ const clearResults = () => {
 
         .el-icon {
           font-size: 48px;
-          color: #909399;
+          color: #60718a;
           margin-bottom: 12px;
         }
 
         p {
           margin: 4px 0;
-          color: #606266;
+          color: #4f6682;
         }
 
         .pdf-filename {
-          color: #409eff;
-          font-weight: 500;
+          color: #104ca6;
+          font-weight: 700;
         }
       }
     }
@@ -954,20 +921,14 @@ const clearResults = () => {
   }
 
   .result-overview {
-    margin-bottom: 24px;
-    padding: 16px;
-    background: #f8fafc;
-    border-radius: 8px;
+    margin-bottom: 16px;
+  }
 
-    .overview-item {
-      text-align: center;
-
-      .overview-label {
-        font-size: 12px;
-        color: #909399;
-        margin-bottom: 8px;
-      }
-    }
+  .stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 10px 0;
   }
 
   .content-tabs {
@@ -976,29 +937,26 @@ const clearResults = () => {
 }
 
 .empty-card {
-  min-height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 280px;
 
   .empty-icon {
-    font-size: 64px;
-    color: #c0c4cc;
+    font-size: 48px;
+    color: #a1aec1;
   }
 }
 
 :deep(.el-card) {
-  border-radius: 12px;
-  border: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #d5dfeb;
+  box-shadow: none;
 
   .el-card__header {
-    border-bottom: 1px solid #ebeef5;
-    padding: 16px 20px;
+    border-bottom: none;
+    padding: 24px 24px 16px;
   }
 
   .el-card__body {
-    padding: 20px;
+    padding: 24px;
   }
 }
 
@@ -1007,11 +965,12 @@ const clearResults = () => {
 }
 
 :deep(.el-button) {
-  border-radius: 8px;
+  border-radius: 6px;
+  height: 36px;
 }
 
 :deep(.el-tabs--border-card) {
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 </style>

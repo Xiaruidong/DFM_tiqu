@@ -1,20 +1,12 @@
 <template>
   <div class="history-page">
-    <!-- 页面头部 -->
-    <div class="page-header">
-      <h1 class="page-title">
-        <el-icon class="title-icon"><Clock /></el-icon>
-        历史提取任务
-      </h1>
-      <p class="page-subtitle">查看和管理历史提取的图纸数据</p>
-    </div>
+    <p class="page-subtitle mod-desc">查看和管理历史提取的图纸数据</p>
 
     <div class="main-content">
-      <el-card shadow="hover">
+      <el-card shadow="never">
         <template #header>
           <div class="card-header">
             <div class="header-left">
-              <el-icon><List /></el-icon>
               <span>任务列表</span>
               <el-tag size="small" type="info">{{ historyList.length }} 条记录</el-tag>
             </div>
@@ -199,45 +191,22 @@ const strategyTagType = (strategy: string): string => {
 
 <style scoped>
 .history-page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding: 24px;
+  min-height: auto;
+  background: transparent;
+  padding: 0;
 }
 
-.page-header {
-  text-align: center;
-  margin-bottom: 32px;
-  padding: 24px 0;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-  .page-title {
-    font-size: 28px;
-    font-weight: 600;
-    color: #2c3e50;
-    margin: 0 0 8px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    .title-icon {
-      font-size: 32px;
-      color: #409eff;
-    }
-  }
-
-  .page-subtitle {
-    font-size: 16px;
-    color: #606266;
-    margin: 0;
-  }
+.page-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #60718a;
+  margin: -6px 0 12px;
 }
 
 .main-content {
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .card-header {
@@ -249,7 +218,10 @@ const strategyTagType = (strategy: string): string => {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 500;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    color: #1d304d;
   }
 }
 

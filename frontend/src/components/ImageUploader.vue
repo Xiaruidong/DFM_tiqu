@@ -309,7 +309,11 @@ const exportJSON = () => {
 
 .section h3 {
   margin-bottom: 10px;
-  color: #409eff;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #1d304d;
 }
 
 .page-tabs {
