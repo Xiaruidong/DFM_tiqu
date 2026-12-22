@@ -1,6 +1,6 @@
 <template>
   <el-config-provider :locale="locale">
-    <div id="app">
+    <div class="app-root">
       <h1 class="app-title">工程图纸信息提取系统</h1>
       <div class="mat-tabs">
         <router-link

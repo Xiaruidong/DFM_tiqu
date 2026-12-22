@@ -86,6 +86,7 @@
 html,
 body,
 #app,
+.app-root,
 button,
 input,
 select,
@@ -101,10 +102,14 @@ body {
   line-height: 22px;
 }
 
-#app {
+#app,
+.app-root {
   min-height: 100vh;
   background: var(--caibao-bg-page);
-  padding: 20px;
+}
+
+#app {
+  padding: 28px;
 }
 
 .app-title,
