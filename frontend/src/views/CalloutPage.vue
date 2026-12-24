@@ -101,7 +101,7 @@
       </template>
 
       <el-table :data="rows" border size="small" :row-class-name="rowClass">
-        <el-table-column label="序号" width="60" prop="序号" />
+        <el-table-column label="序号" width="72" prop="序号" />
         <el-table-column label="符号" width="90">
           <template #default="{ row }">
             <el-image :src="assetUrl(row.symbol_crop)" preview-teleported :preview-src-list="[assetUrl(row.symbol_crop)]" fit="contain" style="height:52px" />
@@ -131,7 +131,7 @@
         <el-table-column label="下公差" width="100">
           <template #default="{ row }"><el-input v-model="row.下公差" size="small" @change="row._edited = true" /></template>
         </el-table-column>
-        <el-table-column label="关键" width="55">
+        <el-table-column label="关键" width="72">
           <template #default="{ row }"><el-checkbox v-model="row.is_critical" @change="row._edited = true" /></template>
         </el-table-column>
         <el-table-column label="置信" width="80">
@@ -140,12 +140,14 @@
             <el-tag v-else type="success" size="small">一致</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="状态" width="190">
+        <el-table-column label="状态" width="200">
           <template #default="{ row, $index }">
-            <el-tag v-if="row._confirmed" type="success" size="small">已确认</el-tag>
-            <el-button v-else size="small" link type="primary" @click="row._confirmed = true">确认</el-button>
-            <el-button size="small" link type="warning" @click="openReread(row)">调整裁剪</el-button>
-            <el-button size="small" link type="danger" @click="rows.splice($index, 1)">删除</el-button>
+            <div class="table-actions">
+              <el-tag v-if="row._confirmed" type="success" size="small">已确认</el-tag>
+              <el-button v-else size="small" link type="primary" @click="row._confirmed = true">确认</el-button>
+              <el-button size="small" link type="warning" @click="openReread(row)">调整裁剪</el-button>
+              <el-button size="small" link type="danger" @click="rows.splice($index, 1)">删除</el-button>
+            </div>
           </template>
         </el-table-column>
       </el-table>
@@ -172,9 +174,11 @@
           <template #default="{ row }">{{ row.序号 ?? '-' }}</template>
         </el-table-column>
         <el-table-column label="未成行原因" prop="reason" min-width="200" />
-        <el-table-column label="操作" width="100">
+        <el-table-column label="操作" width="112">
           <template #default="{ row }">
-            <el-button size="small" link type="warning" @click="openReread(row, true)">框选重读</el-button>
+            <div class="table-actions">
+              <el-button size="small" link type="warning" @click="openReread(row, true)">框选重读</el-button>
+            </div>
           </template>
         </el-table-column>
       </el-table>

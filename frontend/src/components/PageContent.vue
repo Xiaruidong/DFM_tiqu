@@ -13,8 +13,8 @@
         class="data-table"
         :empty-text="'暂无尺寸数据'"
       >
-        <el-table-column prop="序号" label="序号" width="60" align="center" />
-        <el-table-column label="尺寸标准" width="140" align="center">
+        <el-table-column prop="序号" label="序号" width="72" align="center" />
+        <el-table-column label="尺寸标准" min-width="180" align="center">
           <template #default="scope">
             <div class="dimension-cell">
               <span class="dimension-symbol">{{ scope.row.尺寸标准?.symbol || '' }}</span>
@@ -127,7 +127,7 @@
         class="data-table requirements-table"
         :empty-text="'暂无技术要求'"
       >
-        <el-table-column prop="序号" label="序号" width="60" align="center" />
+        <el-table-column prop="序号" label="序号" width="72" align="center" />
         <el-table-column prop="类别" label="类别" width="120" align="center">
           <template #default="scope">
             <el-tag size="small" :type="getCategoryType(scope.row.类别)">
@@ -355,6 +355,8 @@ const formatMetadataValue = (value: any): string => {
       align-items: center;
       gap: 4px;
       justify-content: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
 
       .dimension-symbol {
         font-size: 13px;

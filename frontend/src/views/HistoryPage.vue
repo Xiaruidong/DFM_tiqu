@@ -48,16 +48,18 @@
               <el-tag size="small" type="warning">{{ scope.row.summary?.requirement_count ?? 0 }} 条</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="180" align="center" fixed="right">
+          <el-table-column label="操作" width="196" align="center" fixed="right">
             <template #default="scope">
-              <el-button size="small" type="primary" @click="viewDetail(scope.row)">
-                <el-icon><View /></el-icon>
-                查看
-              </el-button>
-              <el-button size="small" type="danger" @click="handleDelete(scope.row)">
-                <el-icon><Delete /></el-icon>
-                删除
-              </el-button>
+              <div class="table-actions">
+                <el-button size="small" type="primary" @click="viewDetail(scope.row)">
+                  <el-icon><View /></el-icon>
+                  查看
+                </el-button>
+                <el-button size="small" type="danger" @click="handleDelete(scope.row)">
+                  <el-icon><Delete /></el-icon>
+                  删除
+                </el-button>
+              </div>
             </template>
           </el-table-column>
         </el-table>
