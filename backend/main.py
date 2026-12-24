@@ -58,6 +58,10 @@ register_tools(app, extraction_service, callout_service)
 from callouts_phased import PhasedCalloutService
 phased_service = PhasedCalloutService(callout_service)
 
+# 分步原子接口（供智能体平台编排）
+from steps_api import register_steps
+register_steps(app, extraction_service, callout_service, phased_service)
+
 
 @app.post("/api/callouts/phase1")
 async def callouts_phase1(file: UploadFile = File(...)):
