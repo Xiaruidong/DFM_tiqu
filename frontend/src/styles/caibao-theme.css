@@ -337,7 +337,34 @@ h3 {
 
 .el-table th.el-table__cell,
 .el-table td.el-table__cell {
-  padding: 8px;
+  padding: 10px 0;
+}
+
+.el-table .cell {
+  line-height: 22px;
+}
+
+.el-table th.el-table__cell .cell {
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.table-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+.el-button.is-link,
+.el-button--small.is-link {
+  height: auto;
+  padding: 2px 4px;
 }
 
 .el-table th.el-table__cell {
